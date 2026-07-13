@@ -94,3 +94,13 @@ resources
     └── maps.json                  Topologia della mappa con nodi e collegamenti
 
 ```
+# Scelte Progettuali
+Il progetto è stato realizzato e strutturato cercando di rispettare i principi SOLID e le pratiche di Clean Code con lo scopo di garantire la massima manutenibilità, leggibilità ed estendibilità del codice.
+
+Ogni componente, infatti, ha un unico scopo ben definito e i compiti sono divisi in componenti specializzati: ad esempio, Board si occupa solo di interrogare il grafo, BoardLoader ne gestisce il caricamento, GameState memorizza lo stato della partita, GameEngine applica le regole logiche e GameJsonStorage gestisce la persistenza dei dati (SRP).
+
+L'estendibilità della mappa (OCP) è interamente affidata al file maps.json, permettendo di modificare e aggiungere nodi e collegamenti senza dover cambiare o ricompilare il codice dell'applicazione.
+
+I controller interagiscono solo con l'interfaccia GameRepository invece di legarsi direttamente a GameJsonStorage (DIP), così da proteggere la logica di business dalle specifiche tecnologiche della persistenza; questo permette, nel caso si voglia, di cambiare il sistema di salvataggio senza impatti sul resto del codice.
+
+Infine, per quanto riguarda il Clean Code, Killer e Poliziotto, avendo dinamiche molto diverse tra loro, non condividono un'interfaccia in modo da evitare metodi vuoti, ma espongono metodi distinti in GameEngine.
