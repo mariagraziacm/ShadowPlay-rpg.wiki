@@ -1,4 +1,4 @@
-# Architattura del progetto
+# Architettura del progetto
 Shadowplay è organizzato in quattro package, ciascuno con una responsabilità precisa, secondo uno schema Model-View-Controller:
 
 ### **model**
