@@ -3,7 +3,7 @@
 Nello sviluppo del progetto, gli strumenti di Intelligenza Artificiale sono stati impiegati come supporto allo studio, alla produttività e all'ottimizzazione del codice. Il loro utilizzo ha permesso di analizzare le soluzioni migliori, scrivere in modo più fluido e comprendere più a fondo i meccanismi di sviluppo, mantenendo sempre la piena supervisione e la comprensione logica di ogni componente implementato.
 
 ---
-## Claude 
+## Claude Code
 Utilizzato principalmente come supporto per l'ottimizzazione algoritmica e il debugging di parti specifiche, nello specifico per:
 
 * **Risoluzione di Bug e Sincronizzazione:** Individuazione e correzione dei disallineamenti tra la grafica della mappa (`map.fxml`, `MapController`) e la logica del modello (`maps.json`, `Board`).
