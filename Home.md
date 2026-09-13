@@ -27,8 +27,21 @@ Prima di accedere alla partita, l'utente visualizza una scheda del personaggio (
 
 ## Il GamePlay- Come si Gioca
 Ad ogni turno si possono eseguire una serie di azioni specifiche per il ruolo scelto, capaci di alterare direttamente gli equilibri e la sorte della partita:
-* Movimento: Spostamenti lungo i nodi della mappa (sono consentiti 1 o 2 passi per turno);
-* Despistaggio (azione del Killer): Scegliere nodi in cui lasciare indizi falsi per confondere il Poliziotto, oscurando così delle caselle false;
-* Investigazione (azione del Poliziotto): Usufruire di indizi utili a escludere le possibili caselle in cui il Killer potrebbe trovarsi;
-* Arresto (azione del Poliziotto): Tentare l'arresto diretto su una casella adiacente nella quale si sospetta la presenza del Killer.
 
+**Azioni comuni**
+* Movimento: Spostamenti lungo i nodi della mappa (sono consentiti 1 o 2 passi per turno);
+
+**Azioni del Killer**
+* Despistaggio (Indizio Falso): Scegliere nodi in cui lasciare indizi falsi per confondere il Poliziotto, oscurando così delle caselle false;
+* Smoke Bomb: copertura per un turno, annulla il prossimo tentativo di Scanner della Polizia;
+* Trap Kit: piazza una Trappola che, se il poliziotto attiva nel turno immediatamente successivo, subirà un rallentamento (round extra);
+* Shortcut Map: utilizzabile una sola volta a match, permette di ignorare distanza massima, Roadblock e Checkpoint.
+
+**Azioni del Poliziotto**
+* Investigazione (Indizio): Usufruire di indizi utili a escludere le possibili caselle in cui il Killer potrebbe trovarsi;
+* Arresto: Tentare l'arresto su una casella entro un raggio massimo di distanza dalla propria posizione;
+* Roadblock: blocca un intero nodo della mappa per il turno successivo del Killer;
+* Checkpoint Token (Checkpoint Mobile): blocca un singolo collegamento adiacente alla propria posizione per un turno;
+* Scanner: lettura rapida dell'area, rivela se il Killer si trova entro 2 caselle dal punto scelto.
+
+Ogni azione (movimento tattico, arresto riuscito o fallito, uso dello Scanner, uso di indizi) genera o consuma **Xp**: alla fine di ogni match l'Xp guadagnato si somma a quello totale della campagna.
