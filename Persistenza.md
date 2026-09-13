@@ -11,20 +11,21 @@ L'unica implementazione reale è GameJsonStorage che utilizza la libreria Gson p
 
 ## Cosa viene memorizzato
 
-L'intero stato della partita viene centralizzato e memorizzato all'interno di un unico oggetto `GameState`, che ora aggrega anche la campagna, gli inventari e gli effetti tattici:
-* fase corrente del turno (Turn);
+L'intero stato della partita viene centralizzato e memorizzato all'interno di un unico oggetto `GameState` che include:
+* fase corrente del turno (Turn) e round trascorsi;
 * posizione del Killer e del Poliziotto;
-* nascondiglio del Killer e stato del primo omicidio;
-* bilanciamento del match corrente (MatchDifficulty);
-* scorte residue di indizi falsi, Smoke Bomb, Trap Kit e utilizzo della Shortcut Map (Killer);
-* scorte residue di indizi, Roadblock, Checkpoint Token e Scanner (Poliziotto);
-* effetti tattici attivi (Trap Zone, Roadblock, Checkpoint, ultimo esito dello Scanner);
+* nascondiglio del Killer e se lo ha già lasciato almeno una volta;
+* numero di mosse effettuate da Killer e Poliziotto;
+* caselle già visitate da Killer e da Poliziotto;
 * caselle escluse dal Poliziotto come possibile nascondiglio;
 * caselle già perlustrate (arresto fallito);
 * indizi falsi posizionati sulla mappa;
-* numero di turni già trascorsi;
-* progressione della campagna: match corrente, vittorie per ruolo, Xp accumulato, tratti scelti da ciascun ruolo;
-* esito della partita (se già terminata).
+* scorte residue di indizi falsi, Smoke Bomb, Trap Kit e utilizzo della Shortcut Map (Killer);
+* scorte residue di indizi, Roadblock, Checkpoint Token e Scanner (Poliziotto);
+* effetti tattici attivi (Polizia rallentata, ultimo esito dello Scanner);
+* progressione della campagna: bilanciamento del match corrente, match numero, vittorie per ruolo, Xp totale accumulato, tratti scelti da ciascun ruolo;
+* esperienza guadagnata nel match corrente e punteggio informativo della Polizia;
+* esito della partita, se già terminata.
 
 
 ### Esempio di file di salvataggio (.json)
@@ -32,34 +33,58 @@ L'intero stato della partita viene centralizzato e memorizzato all'interno di un
 ```text
 {
   "killer": { "role": "KILLER", "currentLocationId": "n18" },
-  "police": { "role": "POLICE", "currentLocationId": "n20" },
+  "police": { "role": "POLICE", "currentLocationId": "n11" },
   "humanRole": "KILLER",
   "turn": {
-    "phase": "GAME_OVER",
-    "killerHomeLocationId": "n18",
+    "phase": "AWAITING_KILLER_ACTION",
+    "killerHomeLocationId": "n5",
     "homeChosen": true,
     "killerHasLeftHome": true,
-    "roundsElapsed": 1,
-    "maxRounds": 8,
-    "eliminatedHomeCandidates": ["n1"],
+    "roundsElapsed": 6,
+    "maxRounds": 10,
+    "killerMovesMade": 2,
+    "policeMovesMade": 3,
+    "eliminatedHomeCandidates": ["n6", "n9"],
     "failedArrestLocations": [],
     "fakeClues": [],
-    "finished": true,
-    "winner": "KILLER",
-    "endReason": "Il killer è rientrato a casa senza essere scoperto."
+    "visitedByKiller": ["n26", "n23", "n18"],
+    "visitedByPolice": ["n20", "n14", "n12", "n11"],
+    "finished": false
   },
-  "killerInventory": { "fakeCluesRemaining": 1, "smokeBombsRemaining": 1, "trapKitsRemaining": 1, "shortcutMapUsed": false },
-  "policeInventory": { "cluesRemaining": 2, "roadblocksRemaining": 1, "checkpointTokensRemaining": 1, "scannerRemaining": 1 },
+  "killerInventory": {
+    "fakeCluesRemaining": 2,
+    "smokeBombsRemaining": 0,
+    "trapKitsRemaining": 0,
+    "shortcutMapUsed": false,
+    "smokeBombActive": false
+  },
+  "policeInventory": {
+    "cluesRemaining": 0,
+    "roadblocksRemaining": 1,
+    "checkpointTokensRemaining": 1,
+    "scannerRemaining": 1
+  },
+  "effects": {
+    "policeStunnedNextTurn": false,
+    "lastScannerFoundKiller": false
+  },
   "campaign": {
     "difficulty": "MATCH_1",
     "inProgress": true,
-    "currentMatchNumber": 2,
-    "killerWins": 1,
+    "currentMatchNumber": 1,
+    "killerWins": 0,
     "policeWins": 0,
-    "killerXp": 42,
-    "policeXp": 30,
-    "killerTraits": ["MANIPOLATORE"],
+    "killerXp": 0,
+    "policeXp": 0,
+    "killerTraits": ["CALCOLATORE"],
     "policeTraits": []
+  },
+  "xp": {
+    "killerXpThisMatch": 41,
+    "policeXpThisMatch": 8,
+    "lastDeltaForKiller": 23,
+    "lastDeltaForPolice": 6,
+    "policeScore": 100
   }
 }
 
